@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Photography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e9e6ff 0%, #b0a084 100%);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .navbar {
+            background-color: #13262f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .navbar a {
+            color: #e9e6ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .navbar a:hover {
+            color: #b0a084;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            color: #583e23;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #73683b;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(19, 38, 47, 0.15);
+        }
+        
+        .carousel {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(135deg, #b0a084 0%, #73683b 100%);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 400px;
+            color: white;
+            font-size: 2em;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s;
+        }
+        
+        .carousel-slide.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+
+        .video-section {
+            max-width: 800px;
+            margin: 30px auto 0;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(19, 38, 47, 0.15);
+        }
+
+        .video-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: #583e23;
+            text-align: center;
+            padding: 20px 20px 10px;
+        }
+
+        .video-section iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: 0;
+        }
+
+        .game-section {
+            max-width: 1000px;
+            margin: 30px auto 0;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(19, 38, 47, 0.15);
+            padding: 15px;
+        }
+
+        .game-frame {
+            width: 100%;
+            height: 760px;
+            border: 0;
+            display: block;
+            background-color: #5ea36a;
+        }
+
+        .tableau-section {
+            max-width: 1000px;
+            margin: 30px auto 0;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(19, 38, 47, 0.15);
+            padding: 15px;
+        }
+        
+        footer {
+            background-color: #13262f;
+            color: #e9e6ff;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        footer a {
+            color: #b0a084;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html">← Back to Start Here</a>
+    </div>
+    
+    <div class="container">
+        <h1>My Photography</h1>
+        <p class="subtitle">A collection of my favorite moments captured through the lens</p>
+        
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="carousel-slide active"><img src="assets/img/Concentrationimage_CamrynCooper (3).jpeg" alt="Photo 1" style="width: 100%; height: 100%; object-fit: contain;"></div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <p class="video-title">Video That Helped Me Improve My Photography</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/AzQuNqzg_8c?si=iAcvRxXLwW28Wg7B" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <div class="game-section">
+            <iframe class="game-frame" src="photo-hunt-game.html" title="Pixel Forest Photo Hunt Game"></iframe>
+        </div>
+
+        <div class="tableau-section">
+            <div class='tableauPlaceholder' id='viz1776645476712' style='position: relative'>
+                <noscript>
+                    <a href='#'>
+                        <img alt='Number of Photos Taken in 2022 by Focal Length (in mm) ' src='https://public.tableau.com/static/images/Ph/PhotosTakenbyPhotoLength/Circle/1_rss.png' style='border: none' />
+                    </a>
+                </noscript>
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='site_root' value='' />
+                    <param name='name' value='PhotosTakenbyPhotoLength/Circle' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='static_image' value='https://public.tableau.com/static/images/Ph/PhotosTakenbyPhotoLength/Circle/1.png' />
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                    <param name='filter' value='showOnboarding=true' />
+                </object>
+            </div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('viz1776645476712');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width = '100%';
+                vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Camryn Photography | <a href="index.html">Back to Home</a></p>
+    </footer>
+    
+</body>
+</html>

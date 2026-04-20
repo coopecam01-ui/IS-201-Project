@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Forest Photo Hunt</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Courier New", monospace;
+      background: #5ea36a;
+      color: white;
+      text-align: center;
+      image-rendering: pixelated;
+    }
+
+    h1 {
+      margin: 18px 0 8px;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      text-shadow: 4px 4px 0 #1f3a1f;
+    }
+
+    #gameInfo {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      text-shadow: 2px 2px 0 #1f3a1f;
+    }
+
+    #startBtn {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      color: white;
+      background: #3f7e34;
+      border: 4px solid #22461c;
+      box-shadow: 4px 4px 0 #193215;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    #startBtn:hover {
+      background: #4f9642;
+    }
+
+    #startBtn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #193215;
+    }
+
+    #message {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      text-shadow: 2px 2px 0 #1f3a1f;
+    }
+
+    #tip {
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      color: #eef8ee;
+      text-shadow: 2px 2px 0 #1f3a1f;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 980px;
+      max-width: 96%;
+      height: 560px;
+      margin: 0 auto 30px;
+      overflow: hidden;
+      border: 6px solid #1f3f1a;
+      box-shadow: 0 0 0 6px #4f8a42, 8px 8px 0 #152a11;
+      background:
+        /* grass texture */
+        repeating-linear-gradient(
+          to right,
+          #4d8e3f 0 20px,
+          #578f46 20px 40px,
+          #4b853d 40px 60px
+        );
+    }
+
+    /* SKY */
+    .sky {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 38%;
+      background:
+        repeating-linear-gradient(
+          to right,
+          #7cc8ff 0 28px,
+          #88d0ff 28px 56px,
+          #79c2f2 56px 84px
+        );
+      z-index: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      background: #e8f7ff;
+      width: 80px;
+      height: 24px;
+      box-shadow:
+        20px -12px 0 #e8f7ff,
+        42px 0 0 #e8f7ff,
+        62px -8px 0 #e8f7ff;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    /* DISTANT FOREST */
+    .farTree {
+      position: absolute;
+      bottom: 43%;
+      width: 40px;
+      height: 90px;
+      z-index: 1;
+    }
+
+    .farTree .ftLeaves {
+      position: absolute;
+      top: 0;
+      left: 4px;
+      width: 30px;
+      height: 30px;
+      background: #2d5f2d;
+      box-shadow:
+        0 14px 0 #2d5f2d,
+        -8px 14px 0 #387038,
+        8px 14px 0 #387038,
+        0 28px 0 #244f24;
+    }
+
+    .farTree .ftTrunk {
+      position: absolute;
+      bottom: 0;
+      left: 15px;
+      width: 8px;
+      height: 34px;
+      background: #5d381f;
+    }
+
+    /* MID TREES */
+    .tree {
+      position: absolute;
+      width: 90px;
+      height: 170px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .tree .leaves {
+      position: absolute;
+      top: 0;
+      left: 10px;
+      width: 70px;
+      height: 70px;
+      background: #2d6a2f;
+      box-shadow:
+        0 20px 0 #2d6a2f,
+        -20px 20px 0 #397a39,
+        20px 20px 0 #397a39,
+        0 40px 0 #245924,
+        -10px 50px 0 #2f6c2f,
+        10px 50px 0 #2f6c2f;
+    }
+
+    .tree .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 37px;
+      width: 16px;
+      height: 78px;
+      background: #6b3f22;
+      box-shadow: 4px 0 0 #5b331b;
+    }
+
+    /* FRONT BUSHES */
+    .bush {
+      position: absolute;
+      width: 80px;
+      height: 34px;
+      background: #2f7a2f;
+      box-shadow:
+        16px -8px 0 #3c8a35,
+        34px 0 0 #2f7a2f,
+        50px -6px 0 #3e8d39,
+        66px 2px 0 #2c6e2b;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* TALL GRASS */
+    .grass {
+      position: absolute;
+      width: 40px;
+      height: 22px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .grass::before,
+    .grass::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 6px;
+      height: 22px;
+      background: #2f7c29;
+    }
+
+    .grass::before {
+      left: 8px;
+      box-shadow:
+        8px -4px 0 #3a8f33,
+        16px 0 0 #2f7c29,
+        24px -5px 0 #3b9436;
+    }
+
+    .grass::after {
+      left: 4px;
+      height: 16px;
+      background: #4ba242;
+      box-shadow:
+        12px -3px 0 #4ba242,
+        20px 1px 0 #4ba242;
+    }
+
+    .animal {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      cursor: pointer;
+      user-select: none;
+      z-index: 3;
+      transition: transform 0.08s steps(2);
+      image-rendering: pixelated;
+      filter: drop-shadow(3px 3px 0 #183018);
+    }
+
+    .animal:hover {
+      transform: scale(1.08);
+    }
+
+    .animal svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    /* Animals that appear behind cover */
+    .hiddenAnimal {
+      z-index: 2;
+      opacity: 0.96;
+    }
+
+    .flash {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,0.95);
+      outline: 4px solid #fff6a5;
+      z-index: 20;
+      pointer-events: none;
+      animation: flashPop 0.22s steps(3) forwards;
+    }
+
+    @keyframes flashPop {
+      0% {
+        transform: scale(0.6);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    .groundShade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 42%;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(0,0,0,0.02) 0 10px,
+          rgba(0,0,0,0.05) 10px 20px
+        );
+      z-index: 1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>PIXEL FOREST PHOTO HUNT</h1>
+
+  <div id="gameInfo">
+    <div>Score: <span id="score">0</span></div>
+    <div>Time: <span id="time">60</span>s</div>
+    <div>Best: <span id="bestScore">0</span></div>
+    <div>On Screen: <span id="onScreen">0</span></div>
+  </div>
+
+  <button id="startBtn">START GAME</button>
+  <div id="message">Take photos of the hidden forest animals.</div>
+  <div id="tip">Animals appear faster as time runs out.</div>
+
+  <div id="gameArea">
+    <div class="sky"></div>
+
+    <div class="cloud" style="top: 35px; left: 8%;"></div>
+    <div class="cloud" style="top: 70px; left: 58%; transform: scale(0.9);"></div>
+    <div class="cloud" style="top: 28px; left: 75%; transform: scale(0.7);"></div>
+
+    <!-- distant forest -->
+    <div class="farTree" style="left: 2%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 8%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 15%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 22%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 30%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 39%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 48%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 58%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 68%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 77%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 86%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+    <div class="farTree" style="left: 93%;"><div class="ftLeaves"></div><div class="ftTrunk"></div></div>
+
+    <div class="groundShade"></div>
+
+    <!-- foreground trees -->
+    <div class="tree" style="left: 2%; bottom: 19%;"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="tree" style="left: 14%; bottom: 22%;"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="tree" style="left: 27%; bottom: 18%;"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="tree" style="left: 41%; bottom: 21%;"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="tree" style="left: 55%; bottom: 18%;"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="tree" style="left: 69%; bottom: 22%;"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="tree" style="left: 83%; bottom: 19%;"><div class="leaves"></div><div class="trunk"></div></div>
+
+    <!-- bushes -->
+    <div class="bush" style="left: 4%; bottom: 16%;"></div>
+    <div class="bush" style="left: 18%; bottom: 14%;"></div>
+    <div class="bush" style="left: 35%; bottom: 15%;"></div>
+    <div class="bush" style="left: 50%; bottom: 14%;"></div>
+    <div class="bush" style="left: 66%; bottom: 15%;"></div>
+    <div class="bush" style="left: 81%; bottom: 14%;"></div>
+
+    <!-- grass -->
+    <div class="grass" style="left: 10%; bottom: 18%;"></div>
+    <div class="grass" style="left: 24%; bottom: 18%;"></div>
+    <div class="grass" style="left: 38%; bottom: 17%;"></div>
+    <div class="grass" style="left: 46%; bottom: 19%;"></div>
+    <div class="grass" style="left: 60%; bottom: 18%;"></div>
+    <div class="grass" style="left: 72%; bottom: 19%;"></div>
+    <div class="grass" style="left: 88%; bottom: 18%;"></div>
+  </div>
+
+  <script>
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    const timeDisplay = document.getElementById("time");
+    const bestScoreDisplay = document.getElementById("bestScore");
+    const onScreenDisplay = document.getElementById("onScreen");
+    const startBtn = document.getElementById("startBtn");
+    const message = document.getElementById("message");
+
+    let score = 0;
+    let timeLeft = 60;
+    let gameRunning = false;
+    let gameTimer = null;
+    let spawnTimer = null;
+    let bestScore = localStorage.getItem("forestPhotoBest") || 0;
+
+    bestScoreDisplay.textContent = bestScore;
+
+    const animalDesigns = [
+      {
+        name: "fox",
+        svg: `
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="5" width="8" height="6" fill="#d96f2b"/>
+            <rect x="3" y="6" width="1" height="3" fill="#d96f2b"/>
+            <rect x="12" y="6" width="1" height="3" fill="#d96f2b"/>
+            <rect x="5" y="4" width="2" height="1" fill="#d96f2b"/>
+            <rect x="9" y="4" width="2" height="1" fill="#d96f2b"/>
+            <rect x="6" y="6" width="1" height="1" fill="#111"/>
+            <rect x="9" y="6" width="1" height="1" fill="#111"/>
+            <rect x="6" y="8" width="4" height="2" fill="#f7ddc0"/>
+            <rect x="2" y="8" width="2" height="2" fill="#f28a3a"/>
+            <rect x="1" y="9" width="1" height="1" fill="#fff"/>
+            <rect x="5" y="11" width="1" height="2" fill="#5a2d13"/>
+            <rect x="10" y="11" width="1" height="2" fill="#5a2d13"/>
+          </svg>
+        `
+      },
+      {
+        name: "frog",
+        svg: `
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="8" height="5" fill="#4caf50"/>
+            <rect x="5" y="4" width="2" height="2" fill="#61c85d"/>
+            <rect x="9" y="4" width="2" height="2" fill="#61c85d"/>
+            <rect x="5" y="5" width="1" height="1" fill="#111"/>
+            <rect x="10" y="5" width="1" height="1" fill="#111"/>
+            <rect x="6" y="8" width="4" height="1" fill="#87e07f"/>
+            <rect x="3" y="10" width="2" height="2" fill="#3f9544"/>
+            <rect x="11" y="10" width="2" height="2" fill="#3f9544"/>
+          </svg>
+        `
+      },
+      {
+        name: "owl",
+        svg: `
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="4" width="6" height="8" fill="#8b5a2b"/>
+            <rect x="4" y="5" width="1" height="5" fill="#75471f"/>
+            <rect x="11" y="5" width="1" height="5" fill="#75471f"/>
+            <rect x="5" y="3" width="1" height="1" fill="#8b5a2b"/>
+            <rect x="10" y="3" width="1" height="1" fill="#8b5a2b"/>
+            <rect x="6" y="6" width="2" height="2" fill="#fff"/>
+            <rect x="8" y="6" width="2" height="2" fill="#fff"/>
+            <rect x="7" y="6" width="1" height="1" fill="#111"/>
+            <rect x="9" y="6" width="1" height="1" fill="#111"/>
+            <rect x="7" y="8" width="2" height="1" fill="#f0b233"/>
+            <rect x="6" y="12" width="1" height="2" fill="#5a3218"/>
+            <rect x="9" y="12" width="1" height="2" fill="#5a3218"/>
+          </svg>
+        `
+      },
+      {
+        name: "rabbit",
+        svg: `
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="6" width="6" height="6" fill="#d9d9d9"/>
+            <rect x="5" y="2" width="2" height="4" fill="#d9d9d9"/>
+            <rect x="9" y="2" width="2" height="4" fill="#d9d9d9"/>
+            <rect x="6" y="3" width="1" height="2" fill="#f3b6c9"/>
+            <rect x="10" y="3" width="1" height="2" fill="#f3b6c9"/>
+            <rect x="6" y="7" width="1" height="1" fill="#111"/>
+            <rect x="9" y="7" width="1" height="1" fill="#111"/>
+            <rect x="7" y="9" width="2" height="1" fill="#f7b5c8"/>
+            <rect x="4" y="9" width="1" height="2" fill="#cfcfcf"/>
+            <rect x="11" y="9" width="1" height="2" fill="#cfcfcf"/>
+          </svg>
+        `
+      },
+      {
+        name: "bear",
+        svg: `
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="5" width="8" height="7" fill="#7b4a28"/>
+            <rect x="4" y="4" width="2" height="2" fill="#7b4a28"/>
+            <rect x="10" y="4" width="2" height="2" fill="#7b4a28"/>
+            <rect x="6" y="7" width="1" height="1" fill="#111"/>
+            <rect x="9" y="7" width="1" height="1" fill="#111"/>
+            <rect x="6" y="9" width="4" height="2" fill="#c99b6c"/>
+            <rect x="7" y="9" width="1" height="1" fill="#111"/>
+            <rect x="5" y="12" width="1" height="2" fill="#5e351c"/>
+            <rect x="10" y="12" width="1" height="2" fill="#5e351c"/>
+          </svg>
+        `
+      }
+    ];
+
+    function updateOnScreen() {
+      onScreenDisplay.textContent = gameArea.querySelectorAll(".animal").length;
+    }
+
+    function getSpawnRate() {
+      if (timeLeft > 45) return 800;
+      if (timeLeft > 30) return 600;
+      if (timeLeft > 15) return 420;
+      return 260;
+    }
+
+    function getAnimalLifetime() {
+      if (timeLeft > 45) return 3200;
+      if (timeLeft > 30) return 2900;
+      if (timeLeft > 15) return 2500;
+      return 2100;
+    }
+
+    function createFlash(x, y) {
+      const flash = document.createElement("div");
+      flash.className = "flash";
+      flash.style.left = x + "px";
+      flash.style.top = y + "px";
+      gameArea.appendChild(flash);
+
+      setTimeout(() => flash.remove(), 220);
+    }
+
+    function randomAnimalSVG() {
+      return animalDesigns[Math.floor(Math.random() * animalDesigns.length)].svg;
+    }
+
+    function createAnimal(hidden = false) {
+      if (!gameRunning) return;
+
+      const animal = document.createElement("div");
+      animal.className = hidden ? "animal hiddenAnimal" : "animal";
+      animal.innerHTML = randomAnimalSVG();
+
+      const maxX = gameArea.clientWidth - 55;
+      const x = Math.random() * maxX;
+      let y;
+
+      if (hidden) {
+        // place lower so bushes/trees can cover them
+        y = 280 + Math.random() * 180;
+      } else {
+        y = 180 + Math.random() * 250;
+      }
+
+      animal.style.left = `${x}px`;
+      animal.style.top = `${y}px`;
+
+      animal.addEventListener("click", () => {
+        if (!gameRunning) return;
+        score++;
+        scoreDisplay.textContent = score;
+        createFlash(x, y);
+        animal.remove();
+        updateOnScreen();
+      });
+
+      gameArea.appendChild(animal);
+      updateOnScreen();
+
+      setTimeout(() => {
+        if (animal.parentNode) {
+          animal.remove();
+          updateOnScreen();
+        }
+      }, getAnimalLifetime());
+    }
+
+    function spawnWave() {
+      if (!gameRunning) return;
+
+      createAnimal(false);
+
+      if (Math.random() < 0.75) createAnimal(true);
+      if (Math.random() < 0.45) createAnimal(false);
+      if (timeLeft < 20 && Math.random() < 0.55) createAnimal(true);
+
+      spawnTimer = setTimeout(spawnWave, getSpawnRate());
+    }
+
+    function clearAnimalsAndFlashes() {
+      document.querySelectorAll(".animal, .flash").forEach(el => el.remove());
+      updateOnScreen();
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 60;
+      gameRunning = true;
+
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = timeLeft;
+      message.textContent = "Find the hidden animals before time runs out!";
+      startBtn.disabled = true;
+
+      clearInterval(gameTimer);
+      clearTimeout(spawnTimer);
+      clearAnimalsAndFlashes();
+
+      // start with several animals already on screen
+      createAnimal(false);
+      createAnimal(true);
+      createAnimal(false);
+      createAnimal(true);
+
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        timeDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+
+      spawnWave();
+    }
+
+    function endGame() {
+      gameRunning = false;
+      clearInterval(gameTimer);
+      clearTimeout(spawnTimer);
+
+      clearAnimalsAndFlashes();
+      startBtn.disabled = false;
+
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("forestPhotoBest", bestScore);
+        bestScoreDisplay.textContent = bestScore;
+      }
+
+      message.textContent = `Time's up! You photographed ${score} animals!`;
+    }
+
+    startBtn.addEventListener("click", startGame);
+  </script>
+</body>
+</html>
